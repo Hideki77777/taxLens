@@ -52,7 +52,7 @@ export function ReformTimeline() {
       <CardHeader>
         <CardTitle>Cronograma da Reforma Tributária</CardTitle>
         <CardDescription>
-          Fases de transição de 2026 a 2033 — LC 214/2025
+          Fases de transição de 2026 a 2033 - LC 214/2025
         </CardDescription>
       </CardHeader>
       <CardContent>

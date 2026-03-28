@@ -36,23 +36,25 @@ export function TutorialProvider({ children }: { children: React.ReactNode }) {
   };
 
   const nextStep = () => {
-    if (currentStepIndex < steps.length - 1) {
-      setCurrentStepIndex(currentStepIndex + 1);
-    } else {
-      // Chegou ao final
-      endTutorial();
-    }
+    setCurrentStepIndex((prevIndex) => {
+      if (prevIndex < steps.length - 1) {
+        return prevIndex + 1;
+      } else {
+        // Chegou ao final
+        setActive(false);
+        return prevIndex;
+      }
+    });
   };
 
   const prevStep = () => {
-    if (currentStepIndex > 0) {
-      setCurrentStepIndex(currentStepIndex - 1);
-    }
+    setCurrentStepIndex((prevIndex) => Math.max(0, prevIndex - 1));
   };
 
   const endTutorial = () => {
     setActive(false);
-    setCurrentStepIndex(0);
+    // Não reseta currentStepIndex aqui, apenas desativa o tutorial
+    // Isso evita que o estado seja resetado enquanto ainda há navegação em andamento
   };
 
   const skipTutorial = () => {

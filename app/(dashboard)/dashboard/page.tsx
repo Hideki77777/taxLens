@@ -91,7 +91,7 @@ export default function DashboardPage() {
   const recentSimulations: SimulationSummary[] = simulations.map((s) => ({
     id: s.id,
     createdAt: s.createdAt,
-    ncm: s.inputs.produtos[0] ?? "—",
+    ncm: s.inputs.produtos[0] ?? "-",
     description: s.inputs.nomeFantasia,
     baseValue: s.result.faturamentoTotal,
     totalTax: s.result.reformaTotal,
@@ -122,7 +122,7 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* Reform phase alert — marketing: urgency trigger */}
+        {/* Reform phase alert - marketing: urgency trigger */}
         <div className="flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/8 px-4 py-3.5">
           <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
           <div className="flex-1 min-w-0">

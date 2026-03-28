@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SidebarProvider } from "@/lib/sidebar-store";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -18,17 +19,22 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "TaxLens — Simulador da Reforma Tributária",
+    default: "TaxLens - Simulador da Reforma Tributária",
     template: "%s | TaxLens",
   },
   description:
-    "Simule o impacto da Reforma Tributária no seu e-commerce. CBS, IBS e período de transição 2026–2033.",
+    "Simule o impacto da Reforma Tributária no seu e-commerce. CBS, IBS e período de transição 2026-2033.",
   keywords: ["reforma tributária", "CBS", "IBS", "simulador fiscal", "e-commerce", "TaxLens"],
   authors: [{ name: "TaxLens" }],
+  icons: {
+    icon: [{ url: "/icon.png", type: "image/png" }],
+    shortcut: [{ url: "/icon.png", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    title: "TaxLens — Simulador da Reforma Tributária",
+    title: "TaxLens - Simulador da Reforma Tributária",
     description: "Simule o impacto da Reforma Tributária no seu e-commerce com precisão.",
     siteName: "TaxLens",
   },
@@ -60,7 +66,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <TooltipProvider delay={300}>
-            {children}
+            <SidebarProvider>{children}</SidebarProvider>
           </TooltipProvider>
         </ThemeProvider>
       </body>

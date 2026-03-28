@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { useTutorialStore } from "@/lib/tutorial-store";
-import { useUserPreferences } from "@/lib/user-preferences";
 import { Button } from "@/components/ui/button";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -10,9 +9,8 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
  * Coach mark overlay com spotlight + tooltip posicionado
  */
 export function TutorialOverlay() {
-  const { active, currentStepIndex, steps, nextStep, prevStep, skipTutorial, endTutorial } =
+  const { active, currentStepIndex, steps, nextStep, prevStep, skipTutorial } =
     useTutorialStore();
-  const { markTutorialCompleted } = useUserPreferences();
   const [targetRect, setTargetRect] = useState<DOMRect | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
 
@@ -21,46 +19,57 @@ export function TutorialOverlay() {
   useEffect(() => {
     if (!active || !currentStep) return;
 
-    const target = document.querySelector(`[data-tutorial-id="${currentStep.targetId}"]`);
-    if (target) {
-      const rect = target.getBoundingClientRect();
-      setTargetRect(rect);
+    let timeoutId: NodeJS.Timeout | null = null;
+    let attempts = 0;
+    const maxAttempts = 20;
 
-      // Posicionar tooltip baseado na preferência
-      const padding = 16;
-      let x = 0,
-        y = 0;
+    const findAndSetTarget = () => {
+      const target = document.querySelector(`[data-tutorial-id="${currentStep.targetId}"]`);
 
-      switch (currentStep.position) {
-        case "right":
-          x = rect.right + padding;
-          y = rect.top + rect.height / 2 - 60; // centralizar verticalmente
-          break;
-        case "bottom":
-          x = rect.left + rect.width / 2 - 150; // tooltip ~300px wide
-          y = rect.bottom + padding;
-          break;
-        case "left":
-          x = rect.left - 300 - padding;
-          y = rect.top + rect.height / 2 - 60;
-          break;
-        case "top":
-          x = rect.left + rect.width / 2 - 150;
-          y = rect.top - 150 - padding;
-          break;
+      if (target) {
+        const rect = target.getBoundingClientRect();
+        setTargetRect(rect);
+
+        // Posicionar tooltip baseado na preferência
+        const padding = 16;
+        let x = 0,
+          y = 0;
+
+        switch (currentStep.position) {
+          case "right":
+            x = rect.right + padding;
+            y = rect.top + rect.height / 2 - 60;
+            break;
+          case "bottom":
+            x = rect.left + rect.width / 2 - 150;
+            y = rect.bottom + padding;
+            break;
+          case "left":
+            x = rect.left - 300 - padding;
+            y = rect.top + rect.height / 2 - 60;
+            break;
+          case "top":
+            x = rect.left + rect.width / 2 - 150;
+            y = rect.top - 150 - padding;
+            break;
+        }
+
+        setTooltipPos({ x, y });
+      } else if (attempts < maxAttempts) {
+        attempts++;
+        timeoutId = setTimeout(findAndSetTarget, 100);
       }
+    };
 
-      setTooltipPos({ x, y });
-    }
+    findAndSetTarget();
+
+    return () => {
+      if (timeoutId) clearTimeout(timeoutId);
+    };
   }, [active, currentStep]);
 
   const handleNext = () => {
-    if (currentStepIndex === steps.length - 1) {
-      markTutorialCompleted();
-      endTutorial();
-    } else {
-      nextStep();
-    }
+    nextStep();
   };
 
   if (!active || !currentStep || !targetRect) return null;

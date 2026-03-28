@@ -138,7 +138,7 @@ export function KPICard({ metric, format = "currency", icon, colorScheme = "defa
       </div>
 
       {/* value */}
-      <p className={cn("text-2xl font-bold tabular-nums tracking-tight leading-none", colors.valueColor)}>
+      <p className={cn("text-xl sm:text-2xl font-bold tabular-nums tracking-tight leading-none break-words", colors.valueColor)}>
         {formattedValue}
       </p>
 
@@ -148,7 +148,7 @@ export function KPICard({ metric, format = "currency", icon, colorScheme = "defa
       </p>
 
       {/* variation row */}
-      <div className="mt-3 flex items-center gap-1.5">
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
         {metric.trend === "up" ? (
           <TrendingUp className={cn("h-3.5 w-3.5", isPositive ? "text-gray-300" : "text-red-400")} />
         ) : metric.trend === "down" ? (

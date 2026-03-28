@@ -21,7 +21,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen">
-      {/* Left panel — Brand + Value Proposition */}
+      {/* Left panel - Brand + Value Proposition */}
       <div className="relative hidden w-[52%] flex-col justify-between bg-brand-gradient p-12 lg:flex">
         {/* Subtle grid overlay */}
         <div
@@ -45,7 +45,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Main value prop — Marketing: customer language + urgency */}
+        {/* Main value prop - Marketing: customer language + urgency */}
         <div className="flex flex-col gap-8">
           <div>
             <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-300">
@@ -101,7 +101,7 @@ export default function LoginPage() {
         </div>
       </div>
 
-      {/* Right panel — Login form */}
+      {/* Right panel - Login form */}
       <div className="flex flex-1 flex-col items-center justify-center bg-slate-50 px-6 py-12 lg:px-12">
         <div className="w-full max-w-[420px]">
           {/* Mobile logo */}
@@ -121,7 +121,7 @@ export default function LoginPage() {
             </p>
           </div>
 
-          {/* Gov.br auth — primary CTA (marketing: trust + authority) */}
+          {/* Gov.br auth - primary CTA (marketing: trust + authority) */}
           <div className="mb-6">
             <Button
               variant="default"

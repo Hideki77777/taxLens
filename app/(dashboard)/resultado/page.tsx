@@ -20,7 +20,7 @@ export default function ResultadoPage() {
       if (stored) {
         setResult(JSON.parse(stored));
       } else {
-        // No result — redirect to simulator
+        // No result - redirect to simulator
         router.push("/simulacao");
       }
     } catch {

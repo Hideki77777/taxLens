@@ -14,7 +14,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
     id: "welcome",
     role: "assistant",
     content:
-      "Olá! Sou o **Assistente Tributário TaxLens**. Estou aqui para ajudar com dúvidas sobre a Reforma Tributária — CBS, IBS, Imposto Seletivo, créditos recuperáveis e estratégias de adaptação.\n\nComo posso ajudar o seu negócio hoje?",
+      "Olá! Sou o **Assistente Tributário TaxLens**. Estou aqui para ajudar com dúvidas sobre a Reforma Tributária - CBS, IBS, Imposto Seletivo, créditos recuperáveis e estratégias de adaptação.\n\nComo posso ajudar o seu negócio hoje?",
     createdAt: new Date().toISOString(),
   },
 ];
@@ -106,7 +106,7 @@ function getSimulatedResponse(question: string): string {
   }
 
   if (q.includes("transiç") || q.includes("2026") || q.includes("2033")) {
-    return "A **fase de transição** segue este cronograma:\n\n- **2026–2027**: CBS 0,9% + IBS 0,1% em modo teste (compensados integralmente)\n- **2028**: CBS plena (8,8%). IBS inicia em 5%. PIS/COFINS extintos\n- **2029–2032**: IBS aumenta gradualmente (10% → 40%), com redução proporcional de ICMS/ISS\n- **2033**: Sistema dual IVA completamente vigente\n\nUse este período para adaptar sistemas, precificação e contratos antes do impacto pleno.";
+    return "A **fase de transição** segue este cronograma:\n\n- **2026-2027**: CBS 0,9% + IBS 0,1% em modo teste (compensados integralmente)\n- **2028**: CBS plena (8,8%). IBS inicia em 5%. PIS/COFINS extintos\n- **2029-2032**: IBS aumenta gradualmente (10% -> 40%), com redução proporcional de ICMS/ISS\n- **2033**: Sistema dual IVA completamente vigente\n\nUse este período para adaptar sistemas, precificação e contratos antes do impacto pleno.";
   }
 
   return `Ótima pergunta sobre **${question}**.\n\nCom base na legislação da Reforma Tributária (LC 214/2025), posso fornecer uma análise detalhada. Para uma resposta mais precisa ao contexto da sua empresa, recomendo realizar uma **simulação com seus dados específicos** na plataforma.\n\nHá mais algum aspecto da reforma sobre o qual você gostaria de saber?`;

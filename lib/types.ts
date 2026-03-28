@@ -339,6 +339,14 @@ export interface TransicaoPoint {
   cbs: number;
 }
 
+export interface ReceitaAtualizadaPoint {
+  ano: number;
+  receita: number;
+  inflacao: number;
+  crescimento: number;
+  receitaAtualizada: number;
+}
+
 export interface SimulationResult {
   reformaCarga: number;
   atualCarga: number;
@@ -347,18 +355,54 @@ export interface SimulationResult {
   reformaTotal: number;
   atualTotal: number;
   transicao: TransicaoPoint[];
+  economiaTotal2033: number;
+  receitaAtualizada: ReceitaAtualizadaPoint[];
 }
 
 // ─── Simulation Inputs Snapshot ────────────────────────────────────────────────
 
+export interface ProdutoSnapshot {
+  nome: string;
+  categoria: string;
+  cestaBásica: boolean;
+  taxaReducao: number;
+  tipoProduto: string;
+}
+
+export interface FaturamentoSnapshot {
+  categoria: string;
+  nacional: number;
+  exportacao: number;
+}
+
+export interface CustosSnapshot {
+  cmv: number;
+  frete: number;
+  marketing: number;
+  plataformas: number;
+  taxasPagamento: number;
+  embalagens: number;
+  energiaOperacao: number;
+  outros: number;
+}
+
+export type OperationType = "b2b" | "b2c" | "exportacao" | "marketplace";
+export type ItemOrigin = "revenda" | "fabricacao_propria" | "importado";
+export type CreditProfile = "alto" | "medio" | "baixo";
+
 export interface SimulationInputsSnapshot {
-  personType: "PF" | "PJ";
   nomeFantasia: string;
   cnpj: string;
   estado: string;
   cidade: string;
+  operationType: OperationType;
+  itemOrigin: ItemOrigin;
+  creditProfile: CreditProfile;
   produtos: string[];
   faturamentoTotal: number;
+  produtosDetalhados: ProdutoSnapshot[];
+  faturamentoPorCategoria: FaturamentoSnapshot[];
+  custos: CustosSnapshot;
 }
 
 // ─── Stored Simulation ─────────────────────────────────────────────────────────
@@ -376,10 +420,61 @@ export interface StoredSimulation {
 
 export type UserLevel = "iniciante" | "intermediario" | "avancado";
 
+export interface CompanyProfileProductSeed {
+  nome: string;
+  categoria: string;
+  cestaBasica: boolean;
+  tipoProduto: string;
+  taxaReducao: number;
+}
+
+export interface CompanyProfileRevenueSeed {
+  categoria: string;
+  nacional: number;
+  exportacao: number;
+}
+
+export interface CompanyProfileCostSeed {
+  cmv: number;
+  frete: number;
+  marketing: number;
+  plataformas: number;
+  taxasPagamento: number;
+  embalagens: number;
+  energiaOperacao: number;
+  outros: number;
+}
+
+export interface CompanyProfile {
+  cnpj: string;
+  razaoSocial: string;
+  nomeFantasia: string;
+  cnae: string;
+  endereco: string;
+  estado: string;
+  cidade: string;
+  companySize: string;
+  taxRegime: string;
+  annualRevenue: number;
+  operationType: OperationType;
+  itemOrigin: ItemOrigin;
+  creditProfile: CreditProfile;
+  products: CompanyProfileProductSeed[];
+  revenue: CompanyProfileRevenueSeed[];
+  costs: CompanyProfileCostSeed;
+  source: "mock";
+}
+
 /**
  * Dados de onboarding persistidos
  */
 export interface OnboardingData {
+  cnpj: string;
+  razaoSocial?: string;
+  nomeFantasia?: string;
+  cnae?: string;
+  estado?: string;
+  cidade?: string;
   role: string;
   companySize: string;
   taxRegime: string;

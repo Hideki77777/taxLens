@@ -9,8 +9,8 @@ import { IBS_STATE_RATES } from "@/lib/utils";
 
 // ─── Tax Reform Constants (Lei Complementar 214/2025) ─────────────────────────
 
-const CBS_FULL_RATE = 8.8; // % — Contribuição sobre Bens e Serviços (federal)
-const IBS_MUNICIPAL_RATE = 0.1; // % — base municipal do IBS
+const CBS_FULL_RATE = 8.8; // % - Contribuição sobre Bens e Serviços (federal)
+const IBS_MUNICIPAL_RATE = 0.1; // % - base municipal do IBS
 const SELECTIVE_CATEGORIES: Record<string, number> = {
   tabaco: 100,
   bebidas_alcoolicas: 60,
@@ -21,7 +21,7 @@ const SELECTIVE_CATEGORIES: Record<string, number> = {
   armas: 50,
 };
 
-// ─── Transition Timeline 2026–2033 ───────────────────────────────────────────
+// Transition Timeline 2026-2033
 
 const TRANSITION_TIMELINE: TransitionPhase[] = [
   {
@@ -81,7 +81,7 @@ function calculateTaxes(req: TaxEngineApiRequest): TaxCalculationResult {
   const selectiveRate = SELECTIVE_CATEGORIES[req.sector?.toLowerCase()] ?? 0;
   const selectiveTax = (req.baseValue * selectiveRate) / 100;
 
-  // CBS — incide sobre base + IS
+  // CBS - incide sobre base + IS
   const taxableBase = req.baseValue + selectiveTax;
   const cbs = (taxableBase * effectiveCbsRate) / 100;
   const ibsState = (taxableBase * effectiveIbsStateRate) / 100;
@@ -107,7 +107,7 @@ function calculateTaxes(req: TaxEngineApiRequest): TaxCalculationResult {
   const delta = totalTax - currentTotal;
   const deltaPercentage = currentTotal > 0 ? (delta / currentTotal) * 100 : 0;
 
-  // Insight Engine — business-impact alerts
+  // Insight Engine - business-impact alerts
   const insights: TaxInsight[] = [];
 
   if (effectiveRate > currentRate + 3) {

@@ -160,11 +160,11 @@ export function TaxBreakdownResult({ result }: TaxBreakdownProps) {
         </div>
       </div>
 
-      {/* Insight Engine — business alerts */}
+      {/* Insight Engine - business alerts */}
       {insights.length > 0 && (
         <section aria-labelledby="insights-heading">
           <h3 id="insights-heading" className="mb-3 text-sm font-semibold text-slate-700 uppercase tracking-wide">
-            Insight Engine — Alertas de Negócio
+            Insight Engine - Alertas de Negócio
           </h3>
           <div className="flex flex-col gap-3">
             {insights.map((insight) => {
@@ -206,7 +206,7 @@ export function TaxBreakdownResult({ result }: TaxBreakdownProps) {
 
       {/* Charts grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Donut chart — composition */}
+        {/* Donut chart - composition */}
         <Card>
           <CardHeader>
             <CardTitle>Composição dos Tributos</CardTitle>
@@ -273,7 +273,7 @@ export function TaxBreakdownResult({ result }: TaxBreakdownProps) {
           </CardContent>
         </Card>
 
-        {/* Bar chart — comparison */}
+        {/* Bar chart - comparison */}
         <Card>
           <CardHeader>
             <CardTitle>Sistema Atual vs. Reforma</CardTitle>
@@ -352,7 +352,7 @@ export function TaxBreakdownResult({ result }: TaxBreakdownProps) {
         <CardHeader>
           <CardTitle className="text-emerald-800">Análise de Créditos Recuperáveis</CardTitle>
           <CardDescription>
-            Não-cumulatividade CBS/IBS — valores estimados para aproveitamento
+            Não-cumulatividade CBS/IBS - valores estimados para aproveitamento
           </CardDescription>
         </CardHeader>
         <CardContent>
