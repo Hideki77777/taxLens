@@ -12,6 +12,8 @@ import {
   Zap,
   Menu,
   X,
+  Sparkles,
+  ChevronRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -45,6 +47,13 @@ const navItems = [
     description: "Perfil e preferências",
   },
 ];
+
+const upgradeItem = {
+  href: "/planos",
+  label: "Fazer Upgrade",
+  icon: Sparkles,
+  description: "Simule sem limites",
+};
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -171,6 +180,33 @@ export function Sidebar() {
             );
           })}
         </nav>
+
+        <div className="px-3 pb-2">
+          <Link
+            href={upgradeItem.href}
+            onClick={() => {
+              if (window.innerWidth < 768) close();
+            }}
+            className="group relative flex items-center gap-3 overflow-hidden rounded-xl px-3 py-3 transition-all duration-200"
+            style={{
+              background: "linear-gradient(135deg, rgba(139,92,246,0.18), rgba(99,102,241,0.12))",
+              border: "1px solid rgba(139,92,246,0.3)",
+            }}
+          >
+            <div
+              className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              style={{ background: "linear-gradient(135deg, rgba(139,92,246,0.28), rgba(99,102,241,0.20))" }}
+            />
+            <div className="relative flex w-full items-center gap-3">
+              <Sparkles className="h-4 w-4 shrink-0 text-violet-400" />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-semibold text-violet-300">{upgradeItem.label}</p>
+                <p className="truncate text-[10px] text-violet-500">{upgradeItem.description}</p>
+              </div>
+              <ChevronRight className="h-3 w-3 text-violet-500 transition-transform group-hover:translate-x-0.5" />
+            </div>
+          </Link>
+        </div>
 
         <div
           className="border-t p-3"
