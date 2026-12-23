@@ -2,7 +2,9 @@
 
 Simulador do impacto da Reforma Tributária (CBS, IBS e Imposto Seletivo) para empresas. A pessoa informa os dados da operação e o TaxLens estima os novos tributos, compara com o sistema atual e mostra o resultado em painéis.
 
-Projeto feito em dupla com [Cristopher Aguiar](https://github.com/CristopherAguiar), em março de 2026.
+Projeto feito em dupla com [Cristopher Aguiar](https://github.com/CristopherAguiar) em um hackathon, em março de 2026.
+
+**Demonstração:** https://tax-lens-xi.vercel.app
 
 ## O que o projeto faz
 
